@@ -16,7 +16,7 @@ public class RendezVousService {
         if (patient == null || creneau == null) {
             throw new IllegalArgumentException("Le patient et le créneau sont obligatoires.");
         }
-        if (!patient.estActive()) {
+        if (!patient.estActif()) {
             throw new IllegalStateException("Le compte du patient n'est pas actif.");
         }
 
