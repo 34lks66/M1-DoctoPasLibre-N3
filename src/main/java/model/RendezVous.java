@@ -4,10 +4,11 @@ import java.time.LocalDateTime;
 
 public class RendezVous {
 
-    public static final String STATUT_CONFIRME = "CONFIRME";
-    public static final String STATUT_REALISE  = "REALISE";
-    public static final String STATUT_ANNULE   = "ANNULE";
-    public static final String STATUT_MANQUE   = "MANQUE";
+    /* --------- Propriétés ------------ */
+    public static final String RDV_CONFIRME = "CONFIRME";
+    public static final String RDV_REALISE  = "REALISE";
+    public static final String RDV_ANNULE   = "ANNULE";
+    public static final String RDV_MANQUE   = "MANQUE";
 
     private int id;
     private Patient patient;
@@ -18,62 +19,21 @@ public class RendezVous {
     private LocalDateTime dateReservation;
     private LocalDateTime dateAnnulation;
 
+    /* --------- Constructeur ------------ */
     public RendezVous(int id, Patient patient, Creneau creneau, String motif) {
-        if (patient == null) {
-            throw new IllegalArgumentException("Le patient est obligatoire.");
-        }
-        if (creneau == null) {
-            throw new IllegalArgumentException("Le créneau est obligatoire.");
-        }
-        if (motif == null || motif.trim().isEmpty()) {
-            throw new IllegalArgumentException("Le motif de consultation est obligatoire.");
-        }
-
         this.id = id;
         this.patient = patient;
         this.creneau = creneau;
-        this.motif = motif.trim();
+        this.motif = motif;
         this.tarif = creneau.getActivite().getTarif();
-        this.statut = STATUT_CONFIRME;
+        this.statut = RDV_CONFIRME;
         this.dateReservation = LocalDateTime.now();
         this.dateAnnulation = null;
     }
 
-    public void annuler() {
-        if (!estConfirme()) {
-            throw new IllegalStateException("Seul un rendez-vous confirmé peut être annulé.");
-        }
-        this.statut = STATUT_ANNULE;
-        this.dateAnnulation = LocalDateTime.now();
-    }
-
-    public boolean estConfirme() {
-        return STATUT_CONFIRME.equals(this.statut);
-    }
-
-    public String getStatut() {
-        return this.statut;
-    }
-
-    public Medecin getMedecin() {
-        return this.creneau.getActivite().getMedecin();
-    }
-
-    public Specialite getSpecialite() {
-        return this.creneau.getActivite().getSpecialite();
-    }
-
-    public LocalDateTime getDebut() {
-        return this.creneau.getDebut();
-    }
-
-    // Getters complémentaires utiles pour la couche DAO / Affichage
+    /* --------- Méthodes ------------ */
     public int getId() {
         return this.id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
     }
 
     public Patient getPatient() {
@@ -88,8 +48,16 @@ public class RendezVous {
         return this.motif;
     }
 
+    public void setMotif(String motif) {
+        this.motif = motif;
+    }
+
     public double getTarif() {
         return this.tarif;
+    }
+
+    public void setTarif(double tarif) {
+        this.tarif = tarif;
     }
 
     public LocalDateTime getDateReservation() {
@@ -98,5 +66,33 @@ public class RendezVous {
 
     public LocalDateTime getDateAnnulation() {
         return this.dateAnnulation;
+    }
+
+    public void annuler() {
+        if (!estConfirme()) {
+            throw new IllegalStateException("Seul un rendez-vous confirmé peut être annulé.");
+        }
+        this.statut = RDV_ANNULE;
+        this.dateAnnulation = LocalDateTime.now();
+    }
+
+    public boolean estConfirme() {
+        return RDV_CONFIRME.equals(this.statut);
+    }
+
+        public String getStatut() {
+        return this.statut;
+    }
+
+    public Medecin getMedecin() {
+        return this.creneau.getActivite().getMedecin();
+    }
+
+    public Specialite getSpecialite() {
+        return this.creneau.getActivite().getSpecialite();
+    }
+
+    public LocalDateTime getDebut() {
+        return this.creneau.getDebut();
     }
 }

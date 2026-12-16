@@ -18,7 +18,6 @@ public class AuthentificationService {
     // peu etre utile si on veut initialiser des utilisateurs par défaut
 
 
-
     /* --------- Méthodes ------------ */
     // Methode de creation d'un Patient (sous-classe Utilisateur)
     public Patient incrirePatient(int id, String nom, String prenom, String email, String motDePasse) {
