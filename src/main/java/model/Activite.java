@@ -5,7 +5,7 @@ import java.util.List;
 
 public class Activite {
 
-    /*----- Constructeur -----*/
+    /*----- Propriétés -----*/
     private int id;
     private double tarif;
     private boolean active;
@@ -14,7 +14,7 @@ public class Activite {
     private List<Creneau> creneaux;
 
     /*----- Constructeur -----*/
-    public Activite(int id, Medecin medecin, Specialite specialite, double tarif){
+    public Activite(int id, Medecin medecin, Specialite specialite, double tarif) {
     this.id = id;
     this.medecin = medecin;
     this.specialite = specialite;
@@ -23,6 +23,7 @@ public class Activite {
     this.active = true;
     }
 
+    /*----- Méthodes -----*/
     public Medecin getMedecin() {
         return medecin;
     }
@@ -35,21 +36,23 @@ public class Activite {
         return specialite;
     }
 
-    public void activer(){
-    this.active = true;
+    public void activer() {
+        this.active = true;
     }
-    public void desactiver(){
+
+    public void desactiver() {
         this.active = false;
     }
-    public boolean estActive(){
+
+    public boolean estActive() {
         return this.active;
     }
 
-    public void ajouterCreneau(Creneau creneau){
+    public void ajouterCreneau(Creneau creneau) {
         this.creneaux.add(creneau);
     }
 
-    public List<Creneau> getCreneaux(){
+    public List<Creneau> getCreneaux() {
         return this.creneaux;
     }
 }

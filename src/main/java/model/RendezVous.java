@@ -44,21 +44,12 @@ public class RendezVous {
         return this.creneau;
     }
 
-    public String getMotif() {
-        return this.motif;
-    }
+    public String getMotif() { return this.motif; }
+    public void setMotif(String motif) { this.motif = motif; }
 
-    public void setMotif(String motif) {
-        this.motif = motif;
-    }
+    public double getTarif() { return this.tarif; }
 
-    public double getTarif() {
-        return this.tarif;
-    }
-
-    public void setTarif(double tarif) {
-        this.tarif = tarif;
-    }
+    public void setTarif(double tarif) { this.tarif = tarif; }
 
     public LocalDateTime getDateReservation() {
         return this.dateReservation;

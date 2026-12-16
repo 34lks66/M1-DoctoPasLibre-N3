@@ -14,12 +14,13 @@ public class Justificatif {
     private final String type;
     private final String fichier;
     private final LocalDateTime dateDepot;
-    private final LocalDateTime dateVerification;
-    private final String statut;
-    private final String motifRefus;
+    
+    private String statut;
+    private LocalDateTime dateVerification;
+    private String motifRefus;
 
     private final Medecin medecin;
-    private final Moderateur moderateur;
+    private Moderateur moderateur;
 
     /*----- Constructeur -----*/
     public Justificatif(int id, Medecin medecin, String type, String fichier) {

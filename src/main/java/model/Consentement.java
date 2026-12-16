@@ -12,18 +12,17 @@ public class Consentement
     private boolean accepte;
     private LocalDateTime dateAction;
 
-    /*----- Constructeurs -----*/
-    public Consentement(int id, Utilisateur utilisateur, String usage, String version, boolean accepte)
-    {
+    /*----- Constructeur -----*/
+    public Consentement(int id, Utilisateur utilisateur, String usage, String version, boolean accepte) {
         this.id = id;
-        //this.utilisateur = utilisateur;
+        this.utilisateur = utilisateur;
         this.usage = usage;
         this.version = version;
         this.accepte = accepte;
         this.dateAction = LocalDateTime.now();
     }
 
-    /*----- Accesseurs et mutateurs -----*/
+    /*----- Getters et setters -----*/
     public int getId() { return this.id; }
     public void setId(int id) { this.id = id; }
 
@@ -37,8 +36,7 @@ public class Consentement
     public void setVersion(String version) { this.version = version; }
 
     public boolean isAccepte() { return this.accepte; }
-    public void setAccepte(boolean accepte)
-    {
+    public void setAccepte(boolean accepte) {
         this.accepte = accepte;
         this.dateAction = LocalDateTime.now();
     }
@@ -47,8 +45,7 @@ public class Consentement
     public void setDateAction(LocalDateTime dateAction) { this.dateAction = dateAction; }
 
     /*----- Méthodes -----*/
-    public boolean estAccepte()
-    {
+    public boolean estAccepte() {
         return this.accepte;
     }
 }

@@ -25,7 +25,7 @@ public abstract class Utilisateur
         this.dateCreation = LocalDateTime.now();
     }
 
-    /*----- Accesseurs et mutateurs -----*/
+    /*----- Getters et setters -----*/
     public int getId() { return this.id; }
     public void setId(int id) { this.id = id; }
 
@@ -54,20 +54,17 @@ public abstract class Utilisateur
         return this.motDePasse.equals(motDePasseSaisi);
     } */
 
-    public void modifierProfil(String nom, String prenom, String email)
-    {
+    public void modifierProfil(String nom, String prenom, String email) {
         this.nom = nom;
         this.prenom = prenom;
         this.email = email;
     }
 
-    public void exporterDonnees()
-    {
+    public void exporterDonnees() {
         // À compléter selon le format d'export souhaité
     }
 
-    public boolean estActif()
-    {
+    public boolean estActif() {
         //return "ACTIF".equalsIgnoreCase(this.statut);
         return false; // Remplacer par la logique réelle
     }

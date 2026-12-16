@@ -4,8 +4,9 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class Creneau {
+
+    /*----- Propriétés -----*/
     private int id;
     private LocalDateTime debut;
     private LocalDateTime fin;
@@ -13,6 +14,7 @@ public class Creneau {
     private Activite activite;
     private List<RendezVous> rendezVous;
 
+    /*----- Constructeur -----*/
     public Creneau(int id,Activite activite,LocalDateTime debut,LocalDateTime fin,int capacite){
         this.id=id;
         this.debut=debut;
@@ -22,21 +24,24 @@ public class Creneau {
         this.rendezVous=new ArrayList<>();
     }
 
-    public Activite getActivite(){
+    /*----- Méthodes -----*/
+    public Activite getActivite() {
         return this.activite;
     }
-    public LocalDateTime getDebut(){
+
+    public LocalDateTime getDebut() {
         return this.debut;
     }
-    public LocalDateTime getFin(){
+
+    public LocalDateTime getFin() {
         return this.fin;
     }
-    public List<RendezVous> getRendezVous(){
+
+    public List<RendezVous> getRendezVous() {
         return this.rendezVous;
     }
 
-    public int getPlacesRestantes(){
-
+    public int getPlacesRestantes() {
         int compteur=0;
         for (int i=0;i<rendezVous.size();i++){
             if (rendezVous.get(i).estConfirme()){
@@ -47,7 +52,6 @@ public class Creneau {
     }
 
     public boolean estDisponible() {
-
         return getPlacesRestantes()>0;
     }
 
@@ -55,5 +59,4 @@ public class Creneau {
         return this.debut.isBefore(autre.getFin())
                 && this.fin.isAfter(autre.getDebut());
     }
-
 }

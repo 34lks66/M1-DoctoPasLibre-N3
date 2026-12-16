@@ -1,10 +1,9 @@
-package service;
+package model;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import model.Creneau;
-import model.JournalAcces;
 import model.Medecin;
 import model.Patient;
 import model.RendezVous;
