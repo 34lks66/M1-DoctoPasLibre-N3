@@ -1,16 +1,17 @@
-// Medecin.java
 package model;
 
 import java.util.List;
 
 public class Medecin extends Utilisateur {
+
+    /*----- Propriétés -----*/
     private String adresse;
     private String ville;
     private String codePostal;
     private String statutVerification;
 
-    public Medecin(String adresse, String ville, String codePostal, String statutVerification, int id, String nom, String prenom, String email, String motDePasse) 
-    {
+    /*----- Constructeur -----*/
+    public Medecin(String adresse, String ville, String codePostal, String statutVerification, int id, String nom, String prenom, String email, String motDePasse) {
         super(id, nom, prenom, email, motDePasse);
         
         this.adresse = adresse;
@@ -19,6 +20,7 @@ public class Medecin extends Utilisateur {
         this.statutVerification = statutVerification;
     }
 
+    /*----- Méthodes -----*/
     public String getAdresse() {
         return adresse;
     }
@@ -81,6 +83,6 @@ public class Medecin extends Utilisateur {
 
     @Override
     public String getRole() {
-        return null;
+        return "MEDECIN";
     }
 }

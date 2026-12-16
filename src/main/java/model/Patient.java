@@ -24,15 +24,6 @@ public class Patient extends Utilisateur {
     }
 
     /**
-     * Ajoute un rendez-vous à la liste du patient.
-     */
-    void ajouterRendezVous(RendezVous rdv) {
-        if (rdv != null && !this.rendezVous.contains(rdv)) {
-            this.rendezVous.add(rdv);
-        }
-    }
-
-    /**
      * Vérifie si le créneau chevauche un rendez-vous confirmé.
      */
     public boolean aConflit(Creneau creneau) {

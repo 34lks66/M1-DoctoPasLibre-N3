@@ -1,18 +1,11 @@
 package model;
 
-// normalement on en a pas besoin car nous nous situons déjà dans le package model
-import model.Patient; 
-import model.Medecin;
-import model.Utilisateur;
-
-import java.util.ArrayList;
-import java.util.List;
-
 public class AuthentificationService {
     /* --------- Propriétés ------------ */
     // stockage en mémoire des utilisateurs (patients et médecins)
     /*private final List<Utilisateur> utilisateurs = new ArrayList<>();
-    private Utilisateur utilisateurConnecte;*/
+    private Utilisateur utilisateurConnecte;
+    private int prochainId;*/
 
     /* --------- Constructeur ------------ */
     // peu etre utile si on veut initialiser des utilisateurs par défaut
@@ -20,18 +13,26 @@ public class AuthentificationService {
 
     /* --------- Méthodes ------------ */
     // Methode de creation d'un Patient (sous-classe Utilisateur)
-    public Patient incrirePatient(int id, String nom, String prenom, String email, String motDePasse) {
-        Patient patient = new Patient(id,nom, prenom, email, motDePasse);
+    public Patient inscrirePatient(int id, String nom, String prenom, String email, String motDePasse) {
+        Patient patient = new Patient(id, nom, prenom, email, motDePasse);
         // utilisateurs.add(patient); // Ajoute le patient à la liste des utilisateurs
         return patient;
     }
 
     // Methode de creation d'un Medecin (sous-classe Utilisateur)
-    public Medecin incrireMedecin(int id,String nom, String prenom, String email, String motDePasse) {
-        Medecin medecin = new Medecin(id, nom, prenom, email, motDePasse);
+    public Medecin inscrireMedecin(String adresse, String ville, String codePostal, String statutVerification, int id, String nom, String prenom, String email, String motDePasse) {
+        Medecin medecin = new Medecin(adresse, ville, codePostal, statutVerification, id, nom, prenom, email, motDePasse);
         //utilisateurs.add(medecin); // Ajoute le médecin à la liste des utilisateurs
         return medecin;
     }
+
+    /*public Utilisateur rechercherUtilisateur(Predicate<Utilisateur> critere)
+    {
+        return this.utilisateurs.stream()
+                .filter(critere)
+                .findFirst()
+                .orElse(null);
+    }  */
 
     // Methode de connexion pour un utilisateur (Patient ou Medecin)
     public Utilisateur seConnecter(int id, String email, String motDePasse) {
@@ -48,7 +49,11 @@ public class AuthentificationService {
                 utilisateurConnecte = u; // Stocke l'utilisateur connecté
                 return u; // Retourne l'utilisateur correspondant
             }
-        }*/
+        }
+            
+        // ou 
+
+        Utilisateur trouve = rechercherUtilisateur(u -> email.equalsIgnoreCase(u.getEmail()) && motDePasse.equals(u.getMotDePasse()));*/
         return null; // Remplacez par la logique réelle de connexion
     }
 
@@ -64,11 +69,15 @@ public class AuthentificationService {
     public void supprimerCompte(Utilisateur utilisateur) {
         // Logique pour supprimer le compte d'un utilisateur (Patient ou Medecin)
         // Vous pouvez ajouter ici la logique pour supprimer l'utilisateur de la base de données.
-        /*if (utilisateur != null) {
-            utilisateurs.remove(utilisateur); // Supprime l'utilisateur de la liste
-            if (utilisateur.equals(utilisateurConnecte)) {
-                utilisateurConnecte = null; // Déconnecte l'utilisateur si c'est celui connecté
-            }
+        /*if (utilisateur == null)
+        {
+            return;
+        }
+
+        this.utilisateurs.remove(utilisateur);
+        if (Objects.equals(this.utilisateurCourant, utilisateur))
+        {
+            this.utilisateurCourant = null;
         }*/
     }
 }

@@ -1,17 +1,20 @@
-// Specialite.java
 package model;
 
 public class Specialite {
+
+    /*----- Propriétés -----*/
     private int id;
     private String nom;
     private String description;
 
+    /*----- Constructeur -----*/
     public Specialite(int id, String nom, String description) {
         this.id = id;
         this.nom = nom;
         this.description = description;
     }
 
+    /*----- Méthodes -----*/
     public int getId() {
         return id;
     }
