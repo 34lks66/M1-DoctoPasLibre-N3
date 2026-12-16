@@ -77,7 +77,8 @@ public class Medecin extends Utilisateur {
         if (tarif < 0) {
             throw new IllegalArgumentException("Le tarif ne peut pas être négatif.");
         }
-        
+
+        return new Activite(1, this, specialite, tarif);  
     }
 
     public List<Activite> getActivites() {
@@ -101,8 +102,8 @@ public class Medecin extends Utilisateur {
     public boolean aConflit(Creneau creneau) {
         if (creneau == null) {
             throw new IllegalArgumentException("Le créneau ne peut pas être null.");
-            
         }
+        return true;
     }
 
     @Override

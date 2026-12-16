@@ -1,13 +1,5 @@
 package model;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
-import model.Creneau;
-import model.Medecin;
-import model.Patient;
-import model.RendezVous;
-
 public class RendezVousService {
 
     public RendezVous reserver(Patient patient, Creneau creneau, String motif) {

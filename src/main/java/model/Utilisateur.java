@@ -13,7 +13,7 @@ public abstract class Utilisateur
     //private String statut; // medecin ou patient ou moderateur
     private LocalDateTime dateCreation;
 
-    /*----- Constructeurs -----*/
+    /*----- Constructeur -----*/
     public Utilisateur(int id, String nom, String prenom, String email, String motDePasse)
     {
         this.id = id;
