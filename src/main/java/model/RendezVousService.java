@@ -11,15 +11,12 @@ import model.RendezVous;
 
 public class RendezVousService {
 
-    private final AtomicInteger sequenceRdv = new AtomicInteger(1);
-    private final AtomicInteger sequenceLog = new AtomicInteger(1);
-    private final List<JournalAcces> journaux = new ArrayList<>();
-
     public RendezVous reserver(Patient patient, Creneau creneau, String motif) {
+        
         if (patient == null || creneau == null) {
             throw new IllegalArgumentException("Le patient et le créneau sont obligatoires.");
         }
-        if (!patient.estActif()) {
+        if (!patient.estActive()) {
             throw new IllegalStateException("Le compte du patient n'est pas actif.");
         }
 
@@ -37,15 +34,11 @@ public class RendezVousService {
             throw new IllegalStateException("Le patient a déjà un rendez-vous sur ce créneau horaire.");
         }
 
-        int idRdv = sequenceRdv.getAndIncrement();
-        RendezVous rdv = new RendezVous(idRdv, patient, creneau, motif);
+        RendezVous rdv = new RendezVous(1, patient, creneau, motif);
 
         // Mise à jour des relations en mémoire
         patient.getRendezVous().add(rdv);
         creneau.getRendezVous().add(rdv);
-
-        // Traçabilité RGPD
-        enregistrerLog(patient, "RESERVATION_RDV", "RENDEZ_VOUS", rdv.getId());
 
         return rdv;
     }
@@ -56,23 +49,5 @@ public class RendezVousService {
         }
 
         rdv.annuler();
-
-        // Traçabilité RGPD
-        enregistrerLog(rdv.getPatient(), "ANNULATION_RDV", "RENDEZ_VOUS", rdv.getId());
-    }
-
-    private void enregistrerLog(Patient acteur, String action, String typeCible, int idCible) {
-        JournalAcces log = new JournalAcces(
-                sequenceLog.getAndIncrement(),
-                acteur,
-                action,
-                typeCible,
-                idCible
-        );
-        journaux.add(log);
-    }
-
-    public List<JournalAcces> getJournaux() {
-        return journaux;
     }
 }

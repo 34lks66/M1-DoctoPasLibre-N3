@@ -3,23 +3,65 @@ package model;
 import java.time.LocalDateTime;
 
 public class Justificatif {
-    private int id;
-    private String type;
-    private String fichier;
-    private LocalDateTime dateDepot;
+
+    /*----- Propriétés -----*/
+    private static final String EN_ATTENTE = "EN_ATTENTE";
+    private static final String VALIDE = "VALIDE";
+    private static final String REFUSE = "REFUSE";
+
+    private final int id;
+    private final Medecin medecin;
+    private final String type;
+    private final String fichier;
+    private final LocalDateTime dateDepot;
+
     private LocalDateTime dateVerification;
+    private Moderateur moderateur;
+    private String statut;
     private String motifRefus;
 
-    public Justificatif(int id, String type, String fichier, LocalDateTime dateVerification, LocalDateTime dateDepot, String motifRefus) {
+    /*----- Constructeur -----*/
+    public Justificatif(int id, Medecin medecin, String type, String fichier) {
         this.id = id;
+        this.medecin = medecin;
         this.type = type;
         this.fichier = fichier;
-        this.dateVerification = dateVerification;
-        this.dateDepot = dateDepot;
-        this.motifRefus = motifRefus;
+        this.dateDepot = LocalDateTime.now();
+        this.statut = EN_ATTENTE;
     }
 
-    public void accepter(Moderateur moderateur){}
-    public void refuser(Moderateur moderateur, String motif) {}
-    public boolean estValide() { return true;}
+    /*----- Méthodes -----*/
+
+    /**
+     * Accepte un justificatif en attente.
+     */
+    public void accepter(Moderateur moderateur) {
+        if (moderateur != null && this.statut.equals(EN_ATTENTE)) {
+            this.moderateur = moderateur;
+            this.statut = VALIDE;
+            this.dateVerification = LocalDateTime.now();
+            this.medecin.mettreAJourVerification();
+        }
+    }
+
+    /**
+     * Refuse un justificatif en précisant le motif.
+     */
+    public void refuser(Moderateur moderateur, String motif) {
+        if (moderateur != null && this.statut.equals(EN_ATTENTE)
+                && motif != null && !motif.trim().isEmpty()) {
+            this.moderateur = moderateur;
+            this.statut = REFUSE;
+            this.motifRefus = motif;
+            this.dateVerification = LocalDateTime.now();
+            this.medecin.mettreAJourVerification();
+        }
+    }
+
+    /**
+     * Vérifie si le justificatif est validé.
+     */
+    public boolean estValide() {
+        return this.statut.equals(VALIDE);
+    }
 }
