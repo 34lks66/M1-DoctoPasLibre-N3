@@ -110,4 +110,8 @@ public class Medecin extends Utilisateur {
     public String getRole() {
         return "MEDECIN";
     }
+
+    public List<Justificatif> getJustificatifs() {
+        return new ArrayList<>(this.justificatifs);
+    }
 }

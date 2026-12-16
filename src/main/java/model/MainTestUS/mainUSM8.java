@@ -1,0 +1,49 @@
+package model.MainTestUS;
+import model.Medecin;
+import model.Justificatif;
+
+public class mainUSM8 {
+
+    public static void main(String[] args) {
+
+        Medecin medecin = new Medecin(
+                "10 rue des Fleurs", "Toulouse", "31000",
+                "EN_ATTENTE", 1, "Dupont", "Jean",
+                "medecin@example.com", "test123"
+        );
+
+        // Test 1 : dépôt d'un diplôme
+        Justificatif diplome = new Justificatif(
+                1, medecin, "Diplome", "diplome.pdf"
+        );
+
+        medecin.deposerJustificatif(diplome);
+
+        System.out.println("Test 1 : "
+                + (medecin.getJustificatifs().size() == 1
+                && medecin.getJustificatifs().contains(diplome)));
+
+        // Test 2 : dépôt d'une certification
+        Justificatif certification = new Justificatif(
+                2, medecin, "Certification", "certification.pdf"
+        );
+
+        medecin.deposerJustificatif(certification);
+
+        System.out.println("Test 2 : "
+                + (medecin.getJustificatifs().size() == 2
+                && medecin.getJustificatifs().contains(certification)));
+
+        // Test 3 : justificatifs non validés après le dépôt
+        System.out.println("Test 3 : "
+                + (!diplome.estValide() && !certification.estValide()));
+
+        // Test 4 : dépôt d'un justificatif null
+        try {
+            medecin.deposerJustificatif(null);
+            System.out.println("Test 4 : false");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test 4 : true");
+        }
+    }
+}
