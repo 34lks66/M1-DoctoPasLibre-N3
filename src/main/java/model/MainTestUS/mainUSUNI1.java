@@ -9,7 +9,7 @@ import model.Patient;
 import model.Utilisateur;
 import model.AuthentificationService;
 
-public class Main_USUNI1
+public class mainUSUNI1
 {
     /*----- Méthode principale de test -----*/
     public static void main(String[] args)
@@ -37,11 +37,11 @@ public class Main_USUNI1
         ));
 
         afficherResultatTest(
-                "Création Patient non null",
+                "Creation Patient non null",
                 patient != null
         );
         afficherResultatTest(
-                "Rôle Patient bien défini",
+                "Role Patient bien défini",
                 patient != null && "PATIENT".equalsIgnoreCase(patient.getRole())
         );
         afficherResultatTest(
@@ -74,7 +74,7 @@ public class Main_USUNI1
         ));
 
         afficherResultatTest(
-                "Création Medecin non null",
+                "Creation Medecin non null",
                 medecin != null
         );
         afficherResultatTest(
