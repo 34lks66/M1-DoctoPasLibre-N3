@@ -38,7 +38,6 @@ public abstract class Utilisateur
     public String getEmail() { return this.email; }
     public void setEmail(String email) { this.email = email; }
 
-    public String getMotDePasse() { return this.motDePasse; }
     public void setMotDePasse(String motDePasse) { this.motDePasse = motDePasse; }
 
     //public String getStatut() { return this.statut; }
@@ -47,6 +46,14 @@ public abstract class Utilisateur
     public LocalDateTime getDateCreation() { return this.dateCreation; }
 
     /*----- Méthodes -----*/
+    /*public boolean verifierMotDePasse(String motDePasseSaisi) {
+        if (this.motDePasse == null || motDePasseSaisi == null)
+        {
+            return false;
+        }
+        return this.motDePasse.equals(motDePasseSaisi);
+    } */
+
     public void modifierProfil(String nom, String prenom, String email)
     {
         this.nom = nom;
