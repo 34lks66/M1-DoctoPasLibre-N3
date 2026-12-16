@@ -1,5 +1,6 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Medecin extends Utilisateur {
@@ -9,6 +10,12 @@ public class Medecin extends Utilisateur {
     private String ville;
     private String codePostal;
     private String statutVerification;
+
+    // Un médecin peut exercer plusieurs activités.
+    private final List<Activite> activites = new ArrayList<>();
+
+    // Un médecin peut fournir plusieurs justificatifs.
+    private final List<Justificatif> justificatifs = new ArrayList<>();
 
     /*----- Constructeur -----*/
     public Medecin(String adresse, String ville, String codePostal, String statutVerification, int id, String nom, String prenom, String email, String motDePasse) {
@@ -54,13 +61,23 @@ public class Medecin extends Utilisateur {
     }
 
     public void definirAdresse(String adresse, String ville, String codePostal) {
+        this.adresse = adresse;
+        this.ville = ville;
+        this.codePostal = codePostal;
     }
 
     public void modifierAdresse(String adresse, String ville, String codePostal) {
+        definirAdresse(adresse, ville, codePostal);
     }
 
     public Activite ajouterActivite(Specialite specialite, double tarif) {
-        return null;
+        if (specialite == null) {
+            throw new IllegalArgumentException("La spécialité ne peut pas être null.");
+        }
+        if (tarif < 0) {
+            throw new IllegalArgumentException("Le tarif ne peut pas être négatif.");
+        }
+        
     }
 
     public List<Activite> getActivites() {
@@ -68,6 +85,10 @@ public class Medecin extends Utilisateur {
     }
 
     public void deposerJustificatif(Justificatif justificatif) {
+        if (justificatif == null) {
+            throw new IllegalArgumentException("Le justificatif ne peut pas être null.");
+        }
+        justificatifs.add(justificatif);
     }
 
     public void mettreAJourVerification() {
@@ -78,7 +99,10 @@ public class Medecin extends Utilisateur {
     }
 
     public boolean aConflit(Creneau creneau) {
-        return false;
+        if (creneau == null) {
+            throw new IllegalArgumentException("Le créneau ne peut pas être null.");
+            
+        }
     }
 
     @Override
