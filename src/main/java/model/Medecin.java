@@ -5,51 +5,29 @@ import java.util.List;
 
 public class Medecin extends Utilisateur {
 
-    /*----- Propriétés -----*/
     private String adresse;
     private String ville;
     private String codePostal;
     private String statutVerification;
 
-    // Un médecin peut exercer plusieurs activités.
     private final List<Activite> activites = new ArrayList<>();
-
-    // Un médecin peut fournir plusieurs justificatifs.
     private final List<Justificatif> justificatifs = new ArrayList<>();
 
-    /*----- Constructeur -----*/
-    public Medecin(String adresse, String ville, String codePostal, String statutVerification, int id, String nom, String prenom, String email, String motDePasse) {
+    public Medecin(int id, String nom, String prenom, String email, String motDePasse) {
         super(id, nom, prenom, email, motDePasse);
-        
-        this.adresse = adresse;
-        this.ville = ville;
-        this.codePostal = codePostal;
-        this.statutVerification = statutVerification;
+        this.statutVerification = "EN_ATTENTE";
     }
 
-    /*----- Méthodes -----*/
     public String getAdresse() {
         return adresse;
-    }
-
-    public void setAdresse(String adresse) {
-        this.adresse = adresse;
     }
 
     public String getVille() {
         return ville;
     }
 
-    public void setVille(String ville) {
-        this.ville = ville;
-    }
-
     public String getCodePostal() {
         return codePostal;
-    }
-
-    public void setCodePostal(String codePostal) {
-        this.codePostal = codePostal;
     }
 
     public String getStatutVerification() {
@@ -78,32 +56,56 @@ public class Medecin extends Utilisateur {
             throw new IllegalArgumentException("Le tarif ne peut pas être négatif.");
         }
 
-        return new Activite(1, this, specialite, tarif);  
+        int nouvelId = activites.size() + 1;
+        Activite activite = new Activite(nouvelId, this, specialite, tarif);
+        activites.add(activite);
+
+        return activite;
     }
 
     public List<Activite> getActivites() {
-        return null;
+        return new ArrayList<>(activites);
     }
 
     public void deposerJustificatif(Justificatif justificatif) {
         if (justificatif == null) {
             throw new IllegalArgumentException("Le justificatif ne peut pas être null.");
         }
+
         justificatifs.add(justificatif);
+        mettreAJourVerification();
     }
 
     public void mettreAJourVerification() {
+        for (Justificatif justificatif : justificatifs) {
+            if (justificatif.estValide()) {
+                statutVerification = "VERIFIE";
+                return;
+            }
+        }
+
+        statutVerification = "EN_ATTENTE";
     }
 
     public boolean estVerifie() {
-        return false;
+        return "VERIFIE".equalsIgnoreCase(statutVerification);
     }
 
     public boolean aConflit(Creneau creneau) {
         if (creneau == null) {
             throw new IllegalArgumentException("Le créneau ne peut pas être null.");
         }
-        return true;
+
+        for (Activite activite : activites) {
+            for (Creneau creneauExistant : activite.getCreneaux()) {
+                if (creneauExistant != creneau
+                        && creneauExistant.chevauche(creneau)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     @Override
