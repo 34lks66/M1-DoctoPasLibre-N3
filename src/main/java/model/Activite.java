@@ -1,0 +1,47 @@
+package model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Activite {
+    private int id;
+    private double tarif;
+    private boolean active;
+    private Medecin medecin;
+    private Specialite specialite;
+    private List<Creneau> creneaux;
+    public Activite(int id,Medecin medecin,Specialite specialite, double tarif){
+    this.id=id;
+    this.medecin=medecin;
+    this.specialite=specialite;
+    this.tarif=tarif;
+    this.creneaux=new ArrayList<>();
+    this.active=true;
+    }
+
+    public Medecin getMedecin() {
+        return medecin;
+    }
+
+    public Specialite getSpecialite() {
+        return specialite;
+    }
+
+    public void activer(){
+    this.active=true;
+    }
+    public void desactiver(){
+        this.active=false;
+    }
+    public boolean estActive(){
+        return this.active;
+    }
+
+    public void ajouterCreneau(Creneau creneau){
+        this.creneaux.add(creneau);
+    }
+
+    public List<Creneau> getCreneaux(){
+        return this.creneaux;
+    }
+}
