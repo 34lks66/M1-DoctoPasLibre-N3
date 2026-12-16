@@ -2,8 +2,8 @@ package model;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
-import java.util.function.Predicate;
+//import java.util.Objects;
+//import java.util.function.Predicate;
 
 import model.Medecin;
 import model.Patient;
