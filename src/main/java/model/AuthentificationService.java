@@ -1,14 +1,5 @@
 package model;
 
-import java.util.ArrayList;
-import java.util.List;
-//import java.util.Objects;
-//import java.util.function.Predicate;
-
-import model.Medecin;
-import model.Patient;
-import model.Utilisateur;
-
 public class AuthentificationService {
     /* --------- Propriétés ------------ */
     // stockage en mémoire des utilisateurs (patients et médecins)
@@ -22,15 +13,15 @@ public class AuthentificationService {
 
     /* --------- Méthodes ------------ */
     // Methode de creation d'un Patient (sous-classe Utilisateur)
-    public Patient incrirePatient(int id, String nom, String prenom, String email, String motDePasse) {
-        Patient patient = new Patient(id,nom, prenom, email, motDePasse);
+    public Patient inscrirePatient(int id, String nom, String prenom, String email, String motDePasse) {
+        Patient patient = new Patient(id, nom, prenom, email, motDePasse);
         // utilisateurs.add(patient); // Ajoute le patient à la liste des utilisateurs
         return patient;
     }
 
     // Methode de creation d'un Medecin (sous-classe Utilisateur)
-    public Medecin incrireMedecin(int id,String nom, String prenom, String email, String motDePasse) {
-        Medecin medecin = new Medecin(id, nom, prenom, email, motDePasse);
+    public Medecin inscrireMedecin(String adresse, String ville, String codePostal, String statutVerification, int id, String nom, String prenom, String email, String motDePasse) {
+        Medecin medecin = new Medecin(adresse, ville, codePostal, statutVerification, id, nom, prenom, email, motDePasse);
         //utilisateurs.add(medecin); // Ajoute le médecin à la liste des utilisateurs
         return medecin;
     }
