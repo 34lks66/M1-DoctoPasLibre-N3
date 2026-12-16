@@ -10,6 +10,7 @@ public class Activite {
     private Medecin medecin;
     private Specialite specialite;
     private List<Creneau> creneaux;
+
     public Activite(int id,Medecin medecin,Specialite specialite, double tarif){
     this.id=id;
     this.medecin=medecin;
@@ -21,6 +22,10 @@ public class Activite {
 
     public Medecin getMedecin() {
         return medecin;
+    }
+
+    public double getTarif(){
+        return this.tarif;
     }
 
     public Specialite getSpecialite() {
