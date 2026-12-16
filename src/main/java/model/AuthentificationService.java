@@ -1,6 +1,5 @@
 package model;
 
-// normalement on en a pas besoin car nous nous situons déjà dans le package model
 import model.Patient; 
 import model.Medecin;
 import model.Utilisateur;

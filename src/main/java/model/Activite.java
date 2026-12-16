@@ -4,19 +4,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Activite {
+
+    /*----- Constructeur -----*/
     private int id;
     private double tarif;
     private boolean active;
     private Medecin medecin;
     private Specialite specialite;
     private List<Creneau> creneaux;
-    public Activite(int id,Medecin medecin,Specialite specialite, double tarif){
-    this.id=id;
-    this.medecin=medecin;
-    this.specialite=specialite;
-    this.tarif=tarif;
-    this.creneaux=new ArrayList<>();
-    this.active=true;
+
+    /*----- Constructeur -----*/
+    public Activite(int id, Medecin medecin, Specialite specialite, double tarif){
+    this.id = id;
+    this.medecin = medecin;
+    this.specialite = specialite;
+    this.tarif = tarif;
+    this.creneaux = new ArrayList<>();
+    this.active = true;
     }
 
     public Medecin getMedecin() {
@@ -28,10 +32,10 @@ public class Activite {
     }
 
     public void activer(){
-    this.active=true;
+    this.active = true;
     }
     public void desactiver(){
-        this.active=false;
+        this.active = false;
     }
     public boolean estActive(){
         return this.active;

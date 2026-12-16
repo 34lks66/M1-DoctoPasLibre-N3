@@ -4,21 +4,22 @@ import java.time.LocalDateTime;
 
 public class Justificatif {
 
-    /*----- Propriétés -----*/
+    /*----- Constantes -----*/
     private static final String EN_ATTENTE = "EN_ATTENTE";
     private static final String VALIDE = "VALIDE";
     private static final String REFUSE = "REFUSE";
 
+    /*----- Propriétés -----*/
     private final int id;
-    private final Medecin medecin;
     private final String type;
     private final String fichier;
     private final LocalDateTime dateDepot;
+    private final LocalDateTime dateVerification;
+    private final String statut;
+    private final String motifRefus;
 
-    private LocalDateTime dateVerification;
-    private Moderateur moderateur;
-    private String statut;
-    private String motifRefus;
+    private final Medecin medecin;
+    private final Moderateur moderateur;
 
     /*----- Constructeur -----*/
     public Justificatif(int id, Medecin medecin, String type, String fichier) {
