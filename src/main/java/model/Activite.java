@@ -32,6 +32,8 @@ public class Activite {
         return this.tarif;
     }
 
+    public void setTarif(double tarif) {this.tarif = tarif;}
+
     public Specialite getSpecialite() {
         return specialite;
     }
