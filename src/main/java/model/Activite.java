@@ -63,4 +63,9 @@ public class Activite {
     public List<Creneau> getCreneaux() {
         return this.creneaux;
     }
+
+    @Override
+    public String toString() {
+        return "Activite [id=" + id + ", tarif=" + tarif + ", active=" + active + ", specialite=" + specialite + "]";
+    }
 }
