@@ -14,7 +14,8 @@ public class Moderateur extends Utilisateur {
      */
     public void accepterJustificatif(Justificatif justificatif) {
         if (justificatif != null && this.estActif()) {
-            justificatif.accepter(this);
+            //justificatif.accepter(this);
+            justificatif.accepter();
         }
     }
 
@@ -23,7 +24,8 @@ public class Moderateur extends Utilisateur {
      */
     public void refuserJustificatif(Justificatif justificatif, String motif) {
         if (justificatif != null && this.estActif()) {
-            justificatif.refuser(this, motif);
+            //justificatif.refuser(this, motif);
+            justificatif.refuser();
         }
     }
 

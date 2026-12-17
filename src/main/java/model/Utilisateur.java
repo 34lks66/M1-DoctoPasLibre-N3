@@ -5,6 +5,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public abstract class Utilisateur {
+    
     /*----- Constante ----- */
     public static final String STATUT_ACTIF = "ACTIF";
 
@@ -31,7 +32,6 @@ public abstract class Utilisateur {
 
     /*----- Getters et setters -----*/
     public int getId() { return this.id; }
-    public void setId(int id) { this.id = id; }
 
     public String getNom() { return this.nom; }
     public void setNom(String nom) { this.nom = nom; }
@@ -78,21 +78,16 @@ public abstract class Utilisateur {
     // Méthode abstraite pour obtenir le rôle de l'utilisateur (Patient, Medecin, Moderateur)
     public abstract String getRole();
 
-
-    /* ------------------- Methodes ajoutées (absentes du modèle UML) ---------------- */
-
     // Vérifie si le mot de passe saisi est celui de l'utilisateur et le mot de passe reste privé : la méthode répond seulement vrai ou faux
     public boolean verifierMotDePasse(String saisi) {
         return this.motDePasse.equals(saisi);
     } 
-
 
     /*----- Méthodes redéfinies de Object -----*/
     @Override
     public boolean equals(Object o) {
         return this == o || (o instanceof Utilisateur u && this.id == u.id);
     }
-
 
     @Override
     public int hashCode() {

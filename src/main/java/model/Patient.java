@@ -23,6 +23,10 @@ public class Patient extends Utilisateur {
         return new ArrayList<>(this.rendezVous);
     }
 
+    public void ajouterRendezVous(RendezVous rdv) {
+        this.rendezVous.add(rdv);
+    }
+
     /**
      * Vérifie si le créneau chevauche un rendez-vous confirmé.
      */

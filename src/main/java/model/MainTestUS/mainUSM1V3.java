@@ -38,7 +38,7 @@ public class mainUSM1V3 {
         System.out.println("\n===== 3. Retirer la cardiologie =====");
 
         try {
-            medecin.retirerSpecialite(cardio);
+            medecin.retirerActivite(cardio);
             System.out.println("Cardiologie retirer avec succès.");
         } catch (IllegalArgumentException e) {
             System.out.println("Erreur : " + e.getMessage());
@@ -58,7 +58,7 @@ public class mainUSM1V3 {
         System.out.println("\n===== 5. Tester une deuxième suppression =====");
 
         try {
-            medecin.retirerSpecialite(cardio);
+            medecin.retirerActivite(cardio);
         } catch (IllegalArgumentException e) {
             System.out.println("Erreur : " + e.getMessage());
         }
@@ -67,7 +67,7 @@ public class mainUSM1V3 {
         System.out.println("\n===== 6. Tester une spécialité inexistante =====");
 
         try {
-            medecin.retirerSpecialite(pediatrie2);
+            medecin.retirerActivite(pediatrie2);
         } catch (IllegalArgumentException e) {
             System.out.println("Erreur : " + e.getMessage());
         }

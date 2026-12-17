@@ -23,7 +23,7 @@ public class mainUSPS2 {
         medecinVerifie.definirAdresse("12 Rue des Lilas", "Toulouse", "31000");
 
         Moderateur moderateur = new Moderateur(99, "Admin", "Claire", "claire@doctopaslibre.fr", "hash789");
-        Justificatif justificatif = new Justificatif(1, medecinVerifie, "DIPLOME_ETAT", "/chiffre/diplome_martin.pdf");
+        Justificatif justificatif = new Justificatif(1, "DIPLOME_ETAT", "/chiffre/diplome_martin.pdf");
         medecinVerifie.deposerJustificatif(justificatif);
         moderateur.accepterJustificatif(justificatif);
 
@@ -33,7 +33,7 @@ public class mainUSPS2 {
 
         // Médecin 3 : vérifié (pour tester le conflit horaire d'un patient sur deux médecins)
         Medecin medecinAutre = new Medecin(12, "Leroy", "Antoine", "dr.leroy@sante.fr", "9012");
-        Justificatif justifLeroy = new Justificatif(2, medecinAutre, "DIPLOME_ETAT", "/chiffre/diplome_leroy.pdf");
+        Justificatif justifLeroy = new Justificatif(2, "DIPLOME_ETAT", "/chiffre/diplome_leroy.pdf");
         medecinAutre.deposerJustificatif(justifLeroy);
         moderateur.accepterJustificatif(justifLeroy);
 
@@ -152,12 +152,21 @@ public class mainUSPS2 {
         // TEST 6 : ANNULATION D'UN RDV ET LIBÉRATION DU CRÉNEAU (Doit réussir)
         // =====================================================================
         System.out.println("\n[TEST 6] Annulation du RDV de Marie Dupont puis réservation du créneau libéré par Luc Bernard...");
+        System.out.println("RDV de Marie Dupont (avant annulation) :");    
+        System.out.println(patient1.getRendezVous());
         rdvService.annuler(rdv1);
         System.out.println("Statut RDV1 après annulation : " + rdv1.getStatut()
                 + " | Créneau c1 disponible ? " + c1.estDisponible());
 
+        System.out.println("RDV de Marie Dupont (apres annulation) :");
+        System.out.println(patient1.getRendezVous());
+
+        System.out.println("RDV de Luc Bernard : ");
+        System.out.println(patient2.getRendezVous());
         RendezVous rdv2 = rdvService.reserver(patient2, c1, "Consultation suite à désistement");
         System.out.println("SUCCÈS -> Créneau repris par " + rdv2.getPatient().getPrenom()
                 + " (Statut=" + rdv2.getStatut() + ")");
+        System.out.println("RDV de Luc Bernard : ");
+        System.out.println(patient2.getRendezVous());
     }
 }

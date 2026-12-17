@@ -6,6 +6,7 @@ import java.util.List;
 
 public class Medecin extends Utilisateur {
 
+    /*----- Propriétés -----*/
     private String adresse;
     private String ville;
     private String codePostal;
@@ -14,31 +15,26 @@ public class Medecin extends Utilisateur {
     private final List<Activite> activites = new ArrayList<>();
     private final List<Justificatif> justificatifs = new ArrayList<>();
 
+    /*----- Constructeur -----*/
     public Medecin(int id, String nom, String prenom, String email, String motDePasse) {
         super(id, nom, prenom, email, motDePasse);
         this.statutVerification = "EN_ATTENTE";
     }
 
-    public String getAdresse() {
-        return adresse;
-    }
+    /*----- Getters et setters -----*/
+    public String getAdresse() { return adresse; }
+    public void setAdresse(String adresse) { this.adresse = adresse; }
 
-    public String getVille() {
-        return ville;
-    }
+    public String getVille() { return ville; }
+    public void setVille(String ville) { this.ville = ville; }
 
-    public String getCodePostal() {
-        return codePostal;
-    }
+    public String getCodePostal() { return codePostal; }
+    public void setCodePostal(String codePostal) { this.codePostal = codePostal; }
 
-    public String getStatutVerification() {
-        return statutVerification;
-    }
+    public String getStatutVerification() { return statutVerification; }
+    public void setStatutVerification(String statutVerification) { this.statutVerification = statutVerification; }
 
-    public void setStatutVerification(String statutVerification) {
-        this.statutVerification = statutVerification;
-    }
-
+    /*----- Méthodes -----*/
     public void definirAdresse(String adresse, String ville, String codePostal) {
         this.adresse = adresse;
         this.ville = ville;
@@ -73,7 +69,7 @@ public class Medecin extends Utilisateur {
         return activite;
     }
 
-    public void retirerSpecialite(Specialite specialite) {
+    public void retirerActivite(Specialite specialite) {
         boolean supprime = activites.removeIf(activite -> activite.getSpecialite().equals(specialite));
         if (!supprime)
             throw new IllegalArgumentException("Cette spécialité n'existe pas pour ce médecin.");
@@ -97,6 +93,10 @@ public class Medecin extends Utilisateur {
         mettreAJourVerification();
     }
 
+    public List<Justificatif> getJustificatifs() {
+        return new ArrayList<>(this.justificatifs);
+    }
+
     public void mettreAJourVerification() {
         for (Justificatif justificatif : justificatifs) {
             if (justificatif.estValide()) {
@@ -104,7 +104,6 @@ public class Medecin extends Utilisateur {
                 return;
             }
         }
-
         statutVerification = "EN_ATTENTE";
     }
 
@@ -132,10 +131,6 @@ public class Medecin extends Utilisateur {
     @Override
     public String getRole() {
         return "MEDECIN";
-    }
-
-    public List<Justificatif> getJustificatifs() {
-        return new ArrayList<>(this.justificatifs);
     }
 
     @Override

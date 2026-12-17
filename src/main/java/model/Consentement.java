@@ -3,8 +3,8 @@ package model;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
-public class Consentement
-{
+public class Consentement {
+
     /*----- Propriétés -----*/
     private int id;
     private Utilisateur utilisateur;
@@ -24,11 +24,15 @@ public class Consentement
         this.dateAction = LocalDateTime.now();
     }
 
-    /*----- Getters et setters -----*/
+    /*----- Getters -----*/
     public int getId() { return this.id; }
+
     public Utilisateur getUtilisateur() { return this.utilisateur; }
+
     public String getUsage() { return this.usage; }
+
     public String getVersion() { return this.version; }
+
     public LocalDateTime getDateAction() { return this.dateAction; }
 
     /*----- Méthodes -----*/

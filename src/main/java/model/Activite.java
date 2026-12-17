@@ -9,8 +9,10 @@ public class Activite {
     private int id;
     private double tarif;
     private boolean active;
+
     private Medecin medecin;
     private Specialite specialite;
+
     private List<Creneau> creneaux;
 
     /*----- Constructeur -----*/
@@ -23,21 +25,21 @@ public class Activite {
     this.active = true;
     }
 
-    /*----- Méthodes -----*/
-    public Medecin getMedecin() {
-        return medecin;
-    }
-
-    public double getTarif(){
-        return this.tarif;
-    }
-
+    /*----- Getters et setters -----*/
+    public int getId() { return this.id; }
+    
+    public double getTarif(){ return this.tarif; }
     public void setTarif(double tarif) {
         if (tarif < 0) {
             throw new IllegalArgumentException("Le tarif ne peut pas être négatif.");
         }
 
         this.tarif = tarif;
+    }
+
+    /*----- Méthodes -----*/
+    public Medecin getMedecin() { 
+        return medecin;
     }
 
     public Specialite getSpecialite() {

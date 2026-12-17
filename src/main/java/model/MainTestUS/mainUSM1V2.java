@@ -31,7 +31,7 @@ public class mainUSM1V2 {
 
         System.out.println();
         System.out.println("Retirer une spécialité");
-        medecin.retirerSpecialite(cardio);
+        medecin.retirerActivite(cardio);
         System.out.println(medecin.getActivites());
 
         /**

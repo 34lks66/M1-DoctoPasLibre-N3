@@ -22,8 +22,7 @@ public class MainUSM2 {
         );
 
         m1.definirAdresse("7 rue de Narbonne", "Toulouse", "31000");
-        m1.setStatutVerification("VERIFIE");
-
+        
         // 2. Création des spécialités
         Specialite s1 = new Specialite(
                 1, "Cardiologie", "Consultation cardiaque"
@@ -56,7 +55,6 @@ public class MainUSM2 {
 
         a2.ajouterCreneau(c4);
         a2.ajouterCreneau(c5);
-
 
         // 6. Affichage des disponibilités par spécialité
         System.out.println("Disponibilités du Dr " + m1.getNom());
@@ -106,7 +104,7 @@ public class MainUSM2 {
 
             if (a.estActive()) {
 
-                System.out.println("\nSpécialité : "
+                System.out.println("Spécialité : "
                         + a.getSpecialite().getNom());
 
                 System.out.println("Tarif : " + a.getTarif() + " €");

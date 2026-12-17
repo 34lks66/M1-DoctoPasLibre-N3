@@ -14,7 +14,7 @@ public class mainUSM8 {
 
         // Test 1 : dépôt d'un diplôme
         Justificatif diplome = new Justificatif(
-                1, medecin, "Diplome", "diplome.pdf"
+                1, "Diplome", "diplome.pdf"
         );
 
                 Medecin medecin2 = new Medecin(
@@ -31,7 +31,7 @@ public class mainUSM8 {
 
         // Test 2 : dépôt d'une certification
         Justificatif certification = new Justificatif(
-                2, medecin, "Certification", "certification.pdf"
+                2, "Certification", "certification.pdf"
         );
 
         medecin.deposerJustificatif(certification);

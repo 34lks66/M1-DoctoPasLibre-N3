@@ -11,11 +11,13 @@ public class Creneau {
     private LocalDateTime debut;
     private LocalDateTime fin;
     private int capacite;
+
     private Activite activite;
+
     private List<RendezVous> rendezVous;
 
     /*----- Constructeur -----*/
-    public Creneau(int id,Activite activite,LocalDateTime debut,LocalDateTime fin,int capacite){
+    public Creneau(int id, Activite activite, LocalDateTime debut, LocalDateTime fin, int capacite) {
         this.id=id;
         this.debut=debut;
         this.fin=fin;
@@ -24,22 +26,19 @@ public class Creneau {
         this.rendezVous=new ArrayList<>();
     }
 
+    /*----- Getters -----*/
+    public int getId() { return this.id; }
+
+    public LocalDateTime getDebut() { return this.debut; }
+
+    public LocalDateTime getFin() { return this.fin; }
+
+    public int getCapacite() { return this.capacite; }
+
     /*----- Méthodes -----*/
-    public Activite getActivite() {
-        return this.activite;
-    }
+    public Activite getActivite() { return this.activite; }
 
-    public LocalDateTime getDebut() {
-        return this.debut;
-    }
-
-    public LocalDateTime getFin() {
-        return this.fin;
-    }
-
-    public List<RendezVous> getRendezVous() {
-        return this.rendezVous;
-    }
+    public List<RendezVous> getRendezVous() { return this.rendezVous; }
 
     public int getPlacesRestantes() {
         int compteur=0;
@@ -58,5 +57,10 @@ public class Creneau {
     public boolean chevauche(Creneau autre){
         return this.debut.isBefore(autre.getFin())
                 && this.fin.isAfter(autre.getDebut());
+    }
+
+    @Override
+    public String toString() {
+        return "Creneau [id=" + id + ", debut=" + debut + ", fin=" + fin + ", capacite=" + capacite + "]";
     }
 }

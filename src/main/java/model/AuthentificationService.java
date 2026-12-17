@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class AuthentificationService {
+
     /* --------- Propriétés ------------ */
     // stockage en mémoire des utilisateurs (patients et médecins et modérateurs)
     private final List<Utilisateur> utilisateurs = new ArrayList<>();
@@ -50,8 +51,6 @@ public class AuthentificationService {
         }
     }
 
-    /* ------------------- Methodes ajoutées (absentes du modèle UML) ---------------- */
-
     // Méthode générique : ajoute un utilisateur et le retourne avec son type réel et retourne null si l'email est déjà utilisé
     public <T extends Utilisateur> T ajouter(T utilisateur) {
         if (rechercherUtilisateur(u -> u.getEmail().equalsIgnoreCase(utilisateur.getEmail())) != null)
@@ -78,5 +77,4 @@ public class AuthentificationService {
         return Stream.of(nom, prenom, email, motDePasse)
                 .allMatch(c -> c != null && !c.isBlank());
     }
-
 }

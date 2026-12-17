@@ -21,5 +21,18 @@ public class JournalAcces {
         this.typeCible = typeCible;
         this.idCible = idCible;
         this.dateAction = LocalDateTime.now();
-    }   
+    }
+
+    /*----- Getters -----*/
+    public int getId() { return id; }
+
+    public String getAction() { return action; }
+
+    public String getTypeCible() { return typeCible; }
+
+    public int getIdCible() { return idCible; }
+
+    public LocalDateTime getDateAction() { return dateAction; }
+
+    public Utilisateur getActeur() { return acteur; }
 }

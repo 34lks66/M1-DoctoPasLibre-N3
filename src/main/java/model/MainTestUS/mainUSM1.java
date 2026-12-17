@@ -99,7 +99,6 @@ public class mainUSM1 {
 
         Justificatif justificatif = new Justificatif(
                 1,
-                medecin,
                 "Diplôme",
                 "diplome.pdf"
         );
@@ -114,7 +113,7 @@ public class mainUSM1 {
                 "motDePasse"
         );
 
-        justificatif.accepter(moderateur);
+        //justificatif.accepter(moderateur);
 
         System.out.println("\nAprès acceptation du justificatif :");
         System.out.println("Statut : " + medecin.getStatutVerification());

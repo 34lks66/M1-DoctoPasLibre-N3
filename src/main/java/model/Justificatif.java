@@ -14,10 +14,10 @@ public class Justificatif {
     private final String type;
     private final String fichier;
     private final LocalDateTime dateDepot;
-    
     private String statut;
-    private LocalDateTime dateVerification;
     private String motifRefus;
+
+    private LocalDateTime dateVerification;
 
     private Medecin medecin;
     private Moderateur moderateur;
@@ -25,18 +25,22 @@ public class Justificatif {
     /*----- Constructeur -----*/
     public Justificatif(int id, String type, String fichier) {
         this.id = id;
-        //this.medecin = medecin;
         this.type = type;
         this.fichier = fichier;
         this.dateDepot = LocalDateTime.now();
         this.statut = EN_ATTENTE;
     }
 
-    /*----- Méthodes -----*/
-    public String getStatut() {
-        return this.statut;
-    }
+    /*----- Getters -----*/
+    public int getId() { return this.id; }
 
+    public String getType() { return this.type; }
+
+    public String getFichier() { return this.fichier; }
+
+    public String getStatut() { return this.statut; }
+
+    /*----- Méthodes -----*/
     public void attribuerMedecin(Medecin medecin) {
         if (medecin == null) {
             throw new IllegalArgumentException("Le médecin ne peut pas être null.");
@@ -50,6 +54,16 @@ public class Justificatif {
         }
 
         this.medecin = medecin;
+    }
+
+    public void accepter() {
+        this.statut = VALIDE;
+        this.medecin.mettreAJourVerification();
+    }
+
+    public void refuser() {
+        this.statut = REFUSE;
+        this.medecin.mettreAJourVerification();
     }
 
     /**

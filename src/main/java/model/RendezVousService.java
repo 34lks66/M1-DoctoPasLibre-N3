@@ -28,7 +28,7 @@ public class RendezVousService {
         RendezVous rdv = new RendezVous(1, patient, creneau, motif);
 
         // Mise à jour des relations en mémoire
-        patient.getRendezVous().add(rdv);
+        patient.ajouterRendezVous(rdv);
         creneau.getRendezVous().add(rdv);
 
         return rdv;
