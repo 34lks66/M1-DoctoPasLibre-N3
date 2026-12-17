@@ -32,7 +32,13 @@ public class Activite {
         return this.tarif;
     }
 
-    public void setTarif(double tarif) {this.tarif = tarif;}
+    public void setTarif(double tarif) {
+        if (tarif < 0) {
+            throw new IllegalArgumentException("Le tarif ne peut pas être négatif.");
+        }
+
+        this.tarif = tarif;
+    }
 
     public Specialite getSpecialite() {
         return specialite;
