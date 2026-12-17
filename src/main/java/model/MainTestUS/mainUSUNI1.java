@@ -5,7 +5,7 @@ import model.Patient;
 import model.AuthentificationService;
 
 /**
- * US.U.NI.1 - Création de compte.
+ * US.U.NI.1 - Création de compte
  * Je veux pouvoir me créer un compte, en choisissant mon rôle.
  */
 public class mainUSUNI1 {
