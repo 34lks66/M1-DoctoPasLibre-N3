@@ -1,4 +1,3 @@
-
 package model.MainTestUS;
 
 import model.Activite;
@@ -13,7 +12,7 @@ public class mainUSM1V3 {
 
         Specialite cardio = new Specialite(1, "Cardiologie", "Spécialité du cœur");
         Specialite pediatrie = new Specialite(2, "Pédiatrie", "Soins des enfants");
-
+        Specialite pediatrie2 = new Specialite(3, "Pédiatrie", "Soins des enfants");
 
         // 1. Ajouter deux spécialités
         System.out.println("===== 1. Ajouter des spécialités =====");
@@ -23,7 +22,6 @@ public class mainUSM1V3 {
 
         System.out.println("Nombre d'activités : " + medecin.getActivites().size());
         System.out.println("Activités : " + medecin.getActivites());
-
 
         // 2. Tester l'ajout d'une spécialité déjà existante
         System.out.println("\n===== 2. Tester les doublons =====");
@@ -36,19 +34,15 @@ public class mainUSM1V3 {
 
         System.out.println("Nombre d'activités : " + medecin.getActivites().size());
 
-
-        // 3. Désactiver la cardiologie
+        // 3. Retirer la cardiologie
         System.out.println("\n===== 3. Retirer la cardiologie =====");
 
         try {
-            medecin.retirerSpecialite(1);
-            System.out.println("Cardiologie désactivée avec succès.");
+            medecin.retirerSpecialite(cardio);
+            System.out.println("Cardiologie retirer avec succès.");
         } catch (IllegalArgumentException e) {
             System.out.println("Erreur : " + e.getMessage());
         }
-
-        System.out.println("Cardiologie active : " + activiteCardio.estActive());
-
 
         // 4. Consulter l'état des spécialités
         System.out.println("\n===== 4. Consulter les spécialités =====");
@@ -60,26 +54,23 @@ public class mainUSM1V3 {
             );
         }
 
-
-        // 5. Essayer de désactiver une spécialité déjà désactivée
-        System.out.println("\n===== 5. Tester une deuxième désactivation =====");
+        // 5. Essayer de retirer une spécialité déjà retirer
+        System.out.println("\n===== 5. Tester une deuxième suppression =====");
 
         try {
-            medecin.retirerSpecialite(1);
+            medecin.retirerSpecialite(cardio);
         } catch (IllegalArgumentException e) {
             System.out.println("Erreur : " + e.getMessage());
         }
-
 
         // 6. Essayer de retirer une spécialité inexistante
         System.out.println("\n===== 6. Tester une spécialité inexistante =====");
 
         try {
-            medecin.retirerSpecialite(99);
+            medecin.retirerSpecialite(pediatrie2);
         } catch (IllegalArgumentException e) {
             System.out.println("Erreur : " + e.getMessage());
         }
-
 
         // 7. Ajouter à nouveau la cardiologie
         System.out.println("\n===== 7. Ajouter à nouveau la cardiologie =====");
@@ -91,7 +82,6 @@ public class mainUSM1V3 {
         } catch (IllegalArgumentException e) {
             System.out.println("Erreur : " + e.getMessage());
         }
-
 
         // 8. Afficher l'état final de toutes les activités
         System.out.println("\n===== 8. État final des activités =====");
@@ -105,6 +95,5 @@ public class mainUSM1V3 {
         }
 
         System.out.println("\nNombre total d'activités : " + medecin.getActivites().size());
-
     }
 }

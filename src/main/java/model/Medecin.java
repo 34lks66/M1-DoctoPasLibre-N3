@@ -73,24 +73,10 @@ public class Medecin extends Utilisateur {
         return activite;
     }
 
-    // Désactiver une spécialité du médecin
-    public void retirerSpecialite(int idSpecialite) {
-        boolean specialiteExiste = false;
-        for (Activite activite : activites) {
-            if (activite.getSpecialite().getId() == idSpecialite) {
-                specialiteExiste = true;
-                if (activite.estActive()) {
-                    activite.desactiver();
-                    return;
-                }
-            }
-        }
-
-        if (specialiteExiste) {
-            throw new IllegalArgumentException("Cette spécialité est déjà désactivée.");
-        }
-
-        throw new IllegalArgumentException("Cette spécialité n'existe pas pour ce médecin.");
+    public void retirerSpecialite(Specialite specialite) {
+        boolean supprime = activites.removeIf(activite -> activite.getSpecialite().equals(specialite));
+        if (!supprime)
+            throw new IllegalArgumentException("Cette spécialité n'existe pas pour ce médecin.");
     }
 
     public List<Activite> getActivites() {

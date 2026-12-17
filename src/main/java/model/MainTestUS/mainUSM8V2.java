@@ -4,7 +4,6 @@ import model.Justificatif;
 import model.Medecin;
 
 public class mainUSM8V2 {
-
     public static void main(String[] args) {
 
         Medecin medecin = new Medecin(
