@@ -20,8 +20,8 @@ public class AuthentificationService {
     }
 
     // Methode de creation d'un Medecin (sous-classe Utilisateur)
-    public Medecin inscrireMedecin(String adresse, String ville, String codePostal, String statutVerification, int id, String nom, String prenom, String email, String motDePasse) {
-        Medecin medecin = new Medecin(adresse, ville, codePostal, statutVerification, id, nom, prenom, email, motDePasse);
+    public Medecin inscrireMedecin(int id, String nom, String prenom, String email, String motDePasse) {
+        Medecin medecin = new Medecin(id, nom, prenom, email, motDePasse);
         //utilisateurs.add(medecin); // Ajoute le médecin à la liste des utilisateurs
         return medecin;
     }
