@@ -70,15 +70,18 @@ public abstract class Utilisateur {
         System.out.println(export);
     }
 
+    // Retourne si le compte de l'utilisateur est actif
     public boolean estActif() {
         return STATUT_ACTIF.equals(this.statut);
     }
 
+    // Méthode abstraite pour obtenir le rôle de l'utilisateur (Patient, Medecin, Moderateur)
     public abstract String getRole();
 
 
     /* ------------------- Methodes ajoutées (absentes du modèle UML) ---------------- */
 
+    // Vérifie si le mot de passe saisi est celui de l'utilisateur et le mot de passe reste privé : la méthode répond seulement vrai ou faux
     public boolean verifierMotDePasse(String saisi) {
         return this.motDePasse.equals(saisi);
     } 
@@ -101,7 +104,7 @@ public abstract class Utilisateur {
         return getRole() + " : " + this.prenom + " " + this.nom;
     }
 
-    
+    // Vérifie qu'aucun champ n'est vide et "String... champs" permet de passer autant de textes que l'on veut
     private static void verifierChamps(String... champs) {
         if (Stream.of(champs).anyMatch(c -> c == null || c.isBlank())) {
             throw new IllegalArgumentException("Tous les champs sont obligatoires.");

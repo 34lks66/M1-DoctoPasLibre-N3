@@ -8,7 +8,7 @@ import java.util.stream.Stream;
 
 public class AuthentificationService {
     /* --------- Propriétés ------------ */
-    // stockage en mémoire des utilisateurs (patients et médecins)
+    // stockage en mémoire des utilisateurs (patients et médecins et modérateurs)
     private final List<Utilisateur> utilisateurs = new ArrayList<>();
     private Utilisateur utilisateurConnecte; // null si personne
     private int prochainId = 1;
@@ -52,8 +52,7 @@ public class AuthentificationService {
 
     /* ------------------- Methodes ajoutées (absentes du modèle UML) ---------------- */
 
-    // Méthode générique : ajoute un utilisateur et le retourne avec son type réel
-    // Retourne null si l'email est déjà utilisé
+    // Méthode générique : ajoute un utilisateur et le retourne avec son type réel et retourne null si l'email est déjà utilisé
     public <T extends Utilisateur> T ajouter(T utilisateur) {
         if (rechercherUtilisateur(u -> u.getEmail().equalsIgnoreCase(utilisateur.getEmail())) != null)
         {
@@ -74,6 +73,7 @@ public class AuthentificationService {
 
     public Utilisateur getUtilisateurConnecte() {return this.utilisateurConnecte;}
 
+    // Vérifie que les quatre champs d'une inscription sont remplis et le stream contrôle chaque texte avec allMatch
     private static boolean champsRemplis(String nom, String prenom, String email, String motDePasse) {
         return Stream.of(nom, prenom, email, motDePasse)
                 .allMatch(c -> c != null && !c.isBlank());
