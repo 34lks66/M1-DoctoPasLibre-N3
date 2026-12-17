@@ -18,8 +18,8 @@ public class MedecinService {
     public List<Medecin> rechercher(String mot) {
         Recherche<Medecin> recherche = new Recherche<>();
         return recherche.filtrer(medecins, medecin -> 
-            medecin.getPrenom().toLowerCase().contains(mot.toLowerCase())
-            || medecin.getNom().toLowerCase().contains(mot.toLowerCase())
-            || medecin.getVille().toLowerCase().contains(mot.toLowerCase()));
+            (medecin.getPrenom() != null && medecin.getPrenom().toLowerCase().contains(mot.toLowerCase()))
+            || (medecin.getNom() != null && medecin.getNom().toLowerCase().contains(mot.toLowerCase()))
+            || (medecin.getVille() != null && medecin.getVille().toLowerCase().contains(mot.toLowerCase())));
     }
 }

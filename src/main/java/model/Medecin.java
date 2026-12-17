@@ -116,4 +116,11 @@ public class Medecin extends Utilisateur {
     public List<Justificatif> getJustificatifs() {
         return new ArrayList<>(this.justificatifs);
     }
+
+    @Override
+    public String toString() {
+        return "Medecin [ID=" + getId() + ", nom=" + getNom() + ", prenom=" + getPrenom() + ", email=" + getEmail()
+                + ", role=" + getRole() + ", statutVerification=" + statutVerification + ", activites=" + activites
+                + ", adresse=" + adresse + ", ville=" + ville + ", codePostal=" + codePostal + "]";
+    }
 }

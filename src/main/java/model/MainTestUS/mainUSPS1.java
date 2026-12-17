@@ -11,12 +11,14 @@ public class mainUSPS1 {
     public static void main(String[] args) {
 
         List<Medecin> medecins = new ArrayList<>();
+        
+        Medecin m1 = new Medecin(1, "Dupont", "Jean", "dupontJean@gmail.com", "123abc");
+        Medecin m2 = new Medecin(2, "John", "Marston", "johnMarston@gmail.com", "abc123");
+        //m1.definirAdresse("25 rue test", "Toulouse", "31100");
+        //m2.definirAdresse("12 rue cascade", "Blagnac", "31700");
 
-        //medecins.add(new Medecin("25 rue test", "Toulouse", "31100", "valide", 1, "Dupont", "Jean", "dupontJean@gmail.com", "123abc"));
-        //medecins.add(new Medecin("12 rue cascade", "Blagnac", "31700", "valide", 2, "John", "Marston", "johnMarston@gmail.com", "abc123"));
-
-        medecins.add(new Medecin(1, "Dupont", "Jean", "dupontJean@gmail.com", "123abc"));
-        medecins.add(new Medecin(2, "John", "Marston", "johnMarston@gmail.com", "abc123"));
+        medecins.add(m1);
+        medecins.add(m2);
 
         MedecinService service = new MedecinService(medecins);
 
