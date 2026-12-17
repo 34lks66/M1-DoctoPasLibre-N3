@@ -1,3 +1,4 @@
+
 package model;
 
 import java.util.ArrayList;
@@ -56,11 +57,36 @@ public class Medecin extends Utilisateur {
             throw new IllegalArgumentException("Le tarif ne peut pas être négatif.");
         }
 
+        // Vérifier si le médecin possède déjà cette spécialité
+        for (Activite activite : activites) {
+            if (activite.getSpecialite().getId() == specialite.getId()
+                    && activite.estActive()) {
+                throw new IllegalArgumentException("Le médecin possède déjà cette spécialité.");
+            }
+        }
+
         int nouvelId = activites.size() + 1;
         Activite activite = new Activite(nouvelId, this, specialite, tarif);
         activites.add(activite);
 
         return activite;
+    }
+
+    // Désactiver une spécialité du médecin
+    public void retirerSpecialite(int idSpecialite) {
+        for (Activite activite : activites) {
+            if (activite.getSpecialite().getId() == idSpecialite) {
+
+                if (!activite.estActive()) {
+                    throw new IllegalArgumentException("Cette spécialité est déjà désactivée.");
+                }
+
+                activite.desactiver();
+                return;
+            }
+        }
+
+        throw new IllegalArgumentException("Cette spécialité n'existe pas pour ce médecin.");
     }
 
     public List<Activite> getActivites() {
