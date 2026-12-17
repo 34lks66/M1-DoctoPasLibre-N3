@@ -31,4 +31,11 @@ public class Specialite {
     public void setDescription(String description) {
         this.description = description;
     }
+
+    @Override
+    public String toString() {
+        return "Specialite [id=" + id
+                + ", nom=" + nom
+                + ", description=" + description + "]";
+    }
 }
