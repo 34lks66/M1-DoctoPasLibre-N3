@@ -19,13 +19,13 @@ public class Justificatif {
     private LocalDateTime dateVerification;
     private String motifRefus;
 
-    private final Medecin medecin;
+    private Medecin medecin;
     private Moderateur moderateur;
 
     /*----- Constructeur -----*/
-    public Justificatif(int id, Medecin medecin, String type, String fichier) {
+    public Justificatif(int id, String type, String fichier) {
         this.id = id;
-        this.medecin = medecin;
+        //this.medecin = medecin;
         this.type = type;
         this.fichier = fichier;
         this.dateDepot = LocalDateTime.now();
@@ -33,10 +33,28 @@ public class Justificatif {
     }
 
     /*----- Méthodes -----*/
+    public String getStatut() {
+        return this.statut;
+    }
+
+    public void attribuerMedecin(Medecin medecin) {
+        if (medecin == null) {
+            throw new IllegalArgumentException("Le médecin ne peut pas être null.");
+        }
+
+        if (this.medecin != null
+                && this.medecin.getId() != medecin.getId()) {
+            throw new IllegalArgumentException(
+                "Ce justificatif appartient déjà à un autre médecin."
+            );
+        }
+
+        this.medecin = medecin;
+    }
 
     /**
      * Accepte un justificatif en attente.
-     */
+
     public void accepter(Moderateur moderateur) {
         if (moderateur != null && this.statut.equals(EN_ATTENTE)) {
             this.moderateur = moderateur;
@@ -48,7 +66,6 @@ public class Justificatif {
 
     /**
      * Refuse un justificatif en précisant le motif.
-     */
     public void refuser(Moderateur moderateur, String motif) {
         if (moderateur != null && this.statut.equals(EN_ATTENTE)
                 && motif != null && !motif.trim().isEmpty()) {
@@ -59,11 +76,23 @@ public class Justificatif {
             this.medecin.mettreAJourVerification();
         }
     }
+    */
 
     /**
      * Vérifie si le justificatif est validé.
      */
     public boolean estValide() {
         return this.statut.equals(VALIDE);
+    }
+
+    @Override
+    public String toString() {
+        return "Justificatif [id=" + id
+                + ", type=" + type
+                + ", fichier=" + fichier
+                + ", dateDepot=" + dateDepot
+                + ", statut=" + statut
+                + ", medecinId=" + (medecin != null ? medecin.getId() : null)
+                + "]";
     }
 }

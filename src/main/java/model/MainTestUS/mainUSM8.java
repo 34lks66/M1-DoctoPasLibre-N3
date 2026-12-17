@@ -17,7 +17,13 @@ public class mainUSM8 {
                 1, medecin, "Diplome", "diplome.pdf"
         );
 
-        medecin.deposerJustificatif(diplome);
+                Medecin medecin2 = new Medecin(
+                2, "yvan", "ABC",
+                "medecin@example.com", "test123"
+        );
+
+        medecin2.deposerJustificatif(diplome);
+        //medecin.deposerJustificatif(diplome);
 
         System.out.println("Test 1 : "
                 + (medecin.getJustificatifs().size() == 1

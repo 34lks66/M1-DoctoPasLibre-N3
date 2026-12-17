@@ -53,6 +53,7 @@ public class Medecin extends Utilisateur {
         if (specialite == null) {
             throw new IllegalArgumentException("La spécialité ne peut pas être null.");
         }
+
         if (tarif < 0) {
             throw new IllegalArgumentException("Le tarif ne peut pas être négatif.");
         }
@@ -74,15 +75,10 @@ public class Medecin extends Utilisateur {
 
     // Désactiver une spécialité du médecin
     public void retirerSpecialite(int idSpecialite) {
-
         boolean specialiteExiste = false;
-
         for (Activite activite : activites) {
-
             if (activite.getSpecialite().getId() == idSpecialite) {
-
                 specialiteExiste = true;
-
                 if (activite.estActive()) {
                     activite.desactiver();
                     return;
@@ -106,6 +102,11 @@ public class Medecin extends Utilisateur {
             throw new IllegalArgumentException("Le justificatif ne peut pas être null.");
         }
 
+        if (justificatifs.contains(justificatif)) {
+            throw new IllegalArgumentException("Ce justificatif a déjà été déposé.");
+        }
+
+        justificatif.attribuerMedecin(this);
         justificatifs.add(justificatif);
         mettreAJourVerification();
     }
