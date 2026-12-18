@@ -18,17 +18,20 @@ public class DoctoPasLibreController {
     private final Stage stage;
     private final AppSession session;
     private final DoctoPasLibreView vue;
+    private final javafx.scene.Scene scene;
 
     public DoctoPasLibreController(Stage stage, AppSession session, DoctoPasLibreView vue) {
         this.stage = stage;
         this.session = session;
         this.vue = vue;
+        this.scene = new javafx.scene.Scene((javafx.scene.Parent) vue.root(), 1000, 720);
     }
 
     public void demarrer() {
         stage.setTitle("DoctoPasLibre");
         stage.setMinWidth(900);
         stage.setMinHeight(650);
+        stage.setScene(scene);
         afficherConnexion();
         stage.show();
     }
@@ -57,7 +60,6 @@ public class DoctoPasLibreController {
                         vue.afficherErreur(ex.getMessage());
                     }
                 });
-        stage.setScene(new javafx.scene.Scene((javafx.scene.Parent) vue.root(), 1000, 720));
     }
 
     private void afficherEspace() {
@@ -66,8 +68,6 @@ public class DoctoPasLibreController {
             session.deconnecter();
             afficherConnexion();
         });
-        stage.setScene(new javafx.scene.Scene((javafx.scene.Parent) vue.root(), 1000, 720));
-        naviguer(utilisateur instanceof Patient ? "recherche" : "profil");
     }
 
     private void naviguer(String page) {

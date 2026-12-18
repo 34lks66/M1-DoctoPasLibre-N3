@@ -53,9 +53,7 @@ public class DoctoPasLibreView {
     }
 
     public void afficherEspace(Utilisateur utilisateur, Consumer<String> navigation, Runnable deconnexion) {
-        root.setTop(mainLayout.creerEntete(
-                utilisateur, navigation, deconnexion
-        ));
+        root.setTop(mainLayout.creerEntete(utilisateur, navigation, deconnexion));
         root.setCenter(ViewComponents.page("Bienvenue", new Label("Choisissez une rubrique dans la barre de navigation.")));
     }
 

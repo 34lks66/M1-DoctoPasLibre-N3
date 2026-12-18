@@ -185,14 +185,14 @@ public class AppSession {
         medecins.add(medecin);
 
         medecin.definirAdresse("12 rue des Lilas", "Toulouse", "31000");
-        Justificatif diplome = new Justificatif(prochainIdJustificatif++, "DIPLOME_ETAT", "diplome-demo.pdf");
+        Justificatif diplome = new Justificatif(prochainIdJustificatif++, "DIPLOME", "diplome.pdf");
         medecin.deposerJustificatif(diplome);
         moderateur.accepterJustificatif(diplome);
 
-        Specialite generale = creerSpecialite("Médecine générale", "Consultation générale");
-        Specialite cardiologie = creerSpecialite("Cardiologie", "Consultation cardiaque");
-        Activite activiteGenerale = medecin.ajouterActivite(generale, 26.50);
-        Activite activiteCardiologie = medecin.ajouterActivite(cardiologie, 55.00);
+        Specialite dermatologue = creerSpecialite("Dermatologue", "Consultation dérmatologue");
+        Specialite cardiologue = creerSpecialite("Cardiologue", "Consultation cardiaque");
+        Activite activiteGenerale = medecin.ajouterActivite(dermatologue, 26.50);
+        Activite activiteCardiologie = medecin.ajouterActivite(cardiologue, 55.00);
 
         LocalDate demain = LocalDate.now().plusDays(1);
         ajouterDisponibilite(medecin, activiteGenerale, demain.atTime(9, 0), demain.atTime(9, 30), 1);

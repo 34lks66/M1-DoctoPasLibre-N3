@@ -27,7 +27,11 @@ public class ProfilView {
             ville.setText(ViewComponents.valeur(medecin.getVille()));
             TextField codePostal = ViewComponents.champ("Code postal");
             codePostal.setText(ViewComponents.valeur(medecin.getCodePostal()));
-            elements.getChildren().addAll(adresse, ville, codePostal);
+            TextField statut = ViewComponents.champ("Statut verification");
+            statut.setText(ViewComponents.valeur(medecin.getStatutVerification()));
+            statut.setEditable(false);
+            statut.setStyle("-fx-control-inner-background: #E8E8E8;");
+            elements.getChildren().addAll(adresse, ville, codePostal, statut);
         }
         Button sauvegarder = new Button("Enregistrer les modifications");
         sauvegarder.setOnAction(e -> {
