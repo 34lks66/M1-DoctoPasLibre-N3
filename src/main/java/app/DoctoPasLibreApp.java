@@ -10,8 +10,7 @@ public class DoctoPasLibreApp extends Application {
     @Override
     public void start(Stage stage) {
         DoctoPasLibreView vue = new DoctoPasLibreView();
-        DoctoPasLibreController controleur =
-                new DoctoPasLibreController(stage, new AppSession(), vue);
+        DoctoPasLibreController controleur = new DoctoPasLibreController(stage, new AppSession(), vue);
         controleur.demarrer();
     }
 
