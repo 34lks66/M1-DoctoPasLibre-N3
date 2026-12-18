@@ -46,6 +46,7 @@ public class DoctoPasLibreView {
 
     public void afficherAuthentification(Consumer<String[]> connexion, Consumer<String[]> inscription) {
         root.setCenter(authView.afficher(connexion, inscription));
+        root.setTop(null);
     }
 
     public void afficherContenu(Node contenu) {
